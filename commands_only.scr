@@ -1,0 +1,71 @@
+; Standalone AutoCAD Script (Pure Commands - No AutoLISP required)
+; Metric units (millimeters) - run on an acadiso.dwt drawing via the SCRIPT command
+OSMODE 0
+INSUNITS 4
+LTSCALE 0.45
+LWDISPLAY 1
+-LINETYPE L CENTER2 acadiso.lin
+
+-LAYER M PROFILE C 7 PROFILE LW 0.50 PROFILE M CENTER C 1 CENTER L CENTER2 CENTER LW 0.15 CENTER M DIMENSIONS C 3 DIMENSIONS LW 0.15 DIMENSIONS S PROFILE
+
+; ============================================================
+; DRAWING 1: Slotted & Dovetail Block (110 x 90 mm)
+; ============================================================
+PLINE
+0,0
+20,0
+20,10
+60,10
+60,0
+110,0
+110,30
+80,30
+80,45
+110,45
+110,65
+80,90
+60,90
+70,75
+20,75
+30,90
+0,90
+C
+
+; ============================================================
+; DRAWING 2: 3-Hole Bracket Plate (56 x 100 mm, at X=190)
+; ============================================================
+LINE 204,0 232,0
+
+ARC C 232,14 232,0 246,14
+LINE 246,14 246,28
+
+LINE 246,28 228,58
+
+LINE 228,58 228,67
+
+ARC C 223,67 228,67 223,72
+ARC C 223,77 218,77 223,72
+LINE 218,77 218,86
+
+ARC C 204,86 218,86 190,86
+LINE 190,86 190,14
+
+ARC C 204,14 190,14 204,0
+CIRCLE 204,86 8
+CIRCLE 204,14 8
+CIRCLE 232,14 8
+
+; Centerlines
+-LAYER S CENTER
+
+LINE 204,3 204,97
+
+LINE 193,86 215,86
+
+LINE 193,14 243,14
+
+LINE 232,3 232,25
+
+-LAYER S PROFILE
+
+ZOOM E

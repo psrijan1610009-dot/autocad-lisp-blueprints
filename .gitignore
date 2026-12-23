@@ -1,0 +1,9 @@
+*.bak
+*.err
+*.log
+plot.log
+hardcopy.log
+ED end sem.*
+.vscode/
+Thumbs.db
+desktop.ini
