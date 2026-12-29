@@ -18,13 +18,23 @@
   (getvar "AREA")
 )
 
-(defun build-all-drawings (/ old-osmode old-cmdecho old-dimassoc
+(defun build-all-drawings (/ *error* old-osmode old-cmdecho old-dimassoc
                              ent1 ss2 ent2 c1 c2 c3
                              arcTop arcConv arcConc
                              ox a1 a2 ah1 ah2 ah3)
   (setq old-osmode (getvar "OSMODE"))
   (setq old-cmdecho (getvar "CMDECHO"))
   (setq old-dimassoc (getvar "DIMASSOC"))
+
+  (defun *error* (msg)
+    (if old-dimassoc (setvar "DIMASSOC" old-dimassoc))
+    (if old-osmode (setvar "OSMODE" old-osmode))
+    (if old-cmdecho (setvar "CMDECHO" old-cmdecho))
+    (if (and msg (not (wcmatch (strcase msg) "*CANCEL*,*QUIT*,*EXIT*")))
+      (princ (strcat "\nError: " msg "\n"))
+    )
+    (princ)
+  )
   (setvar "CMDECHO" 0)
   (setvar "OSMODE" 0)
   (setvar "DIMASSOC" 1)      ; Non-associative dims so PEDIT Join preserves radial dims cleanly

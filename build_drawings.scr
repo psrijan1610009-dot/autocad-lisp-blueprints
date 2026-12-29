@@ -1,3 +1,4 @@
+(setq *old-secureload* (getvar "SECURELOAD"))
 (setvar "SECURELOAD" 0)
 (setvar "FILEDIA" 0)
 (setq *repo-dir* (vl-string-right-trim "\\" (getvar "DWGPREFIX")))
@@ -7,5 +8,6 @@
 (build-all-drawings)
 (command "._SAVEAS" "2018" (strcat *repo-dir* "\\engineering_drawings.dwg"))
 (command "._-PLOT" "_Y" "Model" "PublishToWeb PNG.pc3" "Sun Hi-Res (1600.00 x 1280.00 Pixels)" "Landscape" "_N" "Extents" "Fit" "Center" "_Y" "monochrome.ctb" "_Y" "_A" (strcat *repo-dir* "\\preview.png") "_N" "_Y")
+(setvar "SECURELOAD" *old-secureload*)
 ._QUIT
 N
