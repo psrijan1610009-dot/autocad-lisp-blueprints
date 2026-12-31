@@ -1,52 +1,50 @@
 # AutoCAD LISP Blueprints
 
-**Programmatic 2D Mechanical Engineering Drawings in Pure Native AutoLISP ("CAD-as-Code")**
+Generate two ISO metric 2D mechanical drawings in pure AutoLISP, including layers, dimensions, and area checks.
 
 ![Engineering Drawings Preview](preview.png)
 
-This repository generates exact, ISO metric, layered and dimensioned AutoCAD 2D mechanical blueprints from pure native AutoLISP—compatible with both interactive AutoCAD and headless AutoCAD Core Console (`accoreconsole.exe`).
+I built this to automate repetitive 2D drafting tasks using native AutoLISP so the drawings can be rebuilt reproducibly from AutoCAD Core Console (`accoreconsole.exe`) or inside interactive AutoCAD.
 
-## Included Drawings
+## Included drawings
 
-1. **Slotted & Dovetail Block** (`110 × 90 mm`, origin `(0, 0)`)
-   - Closed polyline outer profile on layer `PROFILE` (`0.50 mm` lineweight)
-   - Verified exact area: **`8075.0000 mm²`**
-2. **3-Hole Gusset Bracket Plate** (`56 × 100 mm`, offset `X = 190 mm`)
-   - Tangent line + arc outer contour joined into a closed polyline, with `3 × Ø16 mm` holes and `CENTER2` centerlines
-   - Verified outer area: **`4125.7522 mm²`** | Holes: **`603.1858 mm²`** | Net area: **`3522.5664 mm²`**
+1. **Slotted & Dovetail Block** (`110 × 90 mm`, origin `(0, 0)`) — closed polyline profile, expected area `8075.0000 mm²`.
+2. **3-Hole Gusset Bracket Plate** (`56 × 100 mm`, offset `X = 190 mm`) — tangent line/arc contour joined into a closed polyline with `3 × Ø16 mm` holes and `CENTER2` centerlines. Expected outer area `4125.7522 mm²`, holes `603.1858 mm²`, net `3522.5664 mm²`.
 
-## Layers & Standards
+Layers created: `PROFILE` (`0.50 mm`), `CENTER` (red, `CENTER2`, `0.15 mm`), `DIMENSIONS` (green, `0.15 mm`).
 
-| Layer | Color | Linetype | Lineweight |
-| --- | --- | --- | --- |
-| `PROFILE` | 7 (White/Black) | `Continuous` | `0.50 mm` |
-| `CENTER` | 1 (Red) | `CENTER2` | `0.15 mm` |
-| `DIMENSIONS` | 3 (Green) | `Continuous` | `0.15 mm` |
+## Files
 
-## Project Structure
+- `build_drawings.lsp` — geometry, layers, dimensions, `*error*` cleanup handler, and area verification
+- `build_drawings.scr` — headless build + PNG plot script (saves and restores `SECURELOAD`)
+- `commands_only.scr` — pure AutoCAD command version (no AutoLISP needed)
+- `verify_geometry.py` — CAD-free Python script to verify all drawing areas independently
+- `engineering_drawings.dwg` — generated AutoCAD 2018 output
+- `preview.png` — plotted monochrome preview (`1600×1280`)
 
-```text
-autocad-lisp-blueprints/
-├── build_drawings.lsp      # Native AutoLISP geometry, layers, dims & area verifier
-├── build_drawings.scr      # Portable headless build + PNG plot script
-├── commands_only.scr       # Pure AutoCAD command script (no AutoLISP required)
-├── engineering_drawings.dwg# Generated AutoCAD 2018 DWG output
-├── preview.png             # High-res monochrome plot preview (1600×1280)
-└── .gitignore              # Excludes .bak, .log, .err & local scratch files
+## Usage
+
+### Verify geometry without AutoCAD
+
+```bash
+python verify_geometry.py
 ```
 
-## Quick Start
-
-### Headless Build (AutoCAD Core Console)
-From the repository folder:
+### Headless build (Windows, adjust path to your AutoCAD version)
 
 ```powershell
 "C:\Program Files\Autodesk\AutoCAD 2026\accoreconsole.exe" /s "$PWD\build_drawings.scr"
 ```
 
 ### Interactive AutoCAD
-- Run `APPLOAD` → select `build_drawings.lsp` → execute `(build-all-drawings)`.
-- Or open a metric template (`acadiso.dwt`) and run `SCRIPT` → select `commands_only.scr`.
+
+- Run `APPLOAD`, load `build_drawings.lsp`, and run `(build-all-drawings)`.
+- Or open a metric template (`acadiso.dwt`) and run `SCRIPT` on `commands_only.scr`.
+
+## Known limitations
+
+- `build_drawings.scr` uses Windows path separators (`\\`), so it assumes Windows AutoCAD Core Console.
+- The plot step expects `PublishToWeb PNG.pc3` and `monochrome.ctb`.
 
 ## License
 
